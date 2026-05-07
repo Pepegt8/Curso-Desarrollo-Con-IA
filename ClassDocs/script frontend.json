@@ -1,0 +1,731 @@
+[
+  {
+    "slide_number": 1,
+    "title": "Portada del Módulo",
+    "layout": "TITLE_SLIDE",
+    "content": {
+      "subtitle": "Módulo 4: De la Especificación a la Realidad con IA\nConstruyendo un Mini Jira con Claude Code, React y Google Stitch",
+      "presenter_notes": "Bienvenidos al Módulo 4. Esta es nuestra portada oficial. Hoy tomaremos el Arsenal de Especificaciones (SDD) que creamos en el módulo anterior y lo convertiremos en un producto funcional de React. El objetivo es maximizar la productividad usando las novedades de Google Stitch y ajustando nuestro agente Claude Code específicamente para este proyecto."
+    },
+    "html": "<!-- Slide 1: TITLE_SLIDE (Portada) -->\n<section class='slide title-slide' id='slide-1' data-template='TITLE_SLIDE'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <div class='badge reveal'>Bootcamp de Ingeniería IA 2026</div>\n    <h1 class='reveal'>De la Especificación a la Realidad con IA</h1>\n    <p class='subtitle reveal'>Construyendo un Mini Jira con Claude Code, React 19 y Google Stitch</p>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 2,
+    "title": "Recapitulando: El Arsenal del Arquitecto IA",
+    "layout": "FEATURE_GRID",
+    "content": {
+      "features": [
+        {
+          "name": "specs.md (PRD)",
+          "description": "El contrato ejecutable central. Define alcance, reglas de negocio y stack tecnológico para los Agentes IA.",
+          "icon": "📄"
+        },
+        {
+          "name": "backlog.md (BDD)",
+          "description": "Historias de Usuario en formato Gherkin y Edge Cases mapeados listos para testing automatizado.",
+          "icon": "📋"
+        },
+        {
+          "name": "architecture.mermaid",
+          "description": "Diagramas HLD/LLD eficientes en tokens y controlables en Git, evitando el caos visual.",
+          "icon": "🏗️"
+        },
+        {
+          "name": "init_db.sql",
+          "description": "Modelado Schema-First con Mock Data realista, listo para poblar un contenedor de BD.",
+          "icon": "💾"
+        }
+      ],
+      "presenter_notes": "En la lección 3 forjamos nuestra 'fuente de la verdad'. Sin estos 4 documentos, cualquier intento de generación de código por IA se convierte en un juego de adivinanzas (Vibe Coding). Hoy usaremos estos archivos como el cerebro de nuestro agente local."
+    },
+    "html": "<!-- Slide 2: FEATURE_GRID -->\n<section class='slide' id='slide-2'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Recapitulando: El Arsenal del Arquitecto IA</h2>\n    <div class='feature-grid'>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>📄</div>\n        <h3>specs.md (PRD)</h3>\n        <p>El contrato ejecutable central. Define alcance, reglas de negocio y stack tecnológico.</p>\n      </div>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>📋</div>\n        <h3>backlog.md (BDD)</h3>\n        <p>Historias de Usuario en formato Gherkin y Edge Cases mapeados listos para testing.</p>\n      </div>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>🏗️</div>\n        <h3>architecture.mermaid</h3>\n        <p>Diagramas HLD/LLD eficientes en tokens y controlables en Git.</p>\n      </div>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>💾</div>\n        <h3>init_db.sql</h3>\n        <p>Modelado Schema-First con Mock Data realista, listo para poblar un contenedor.</p>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 3,
+    "title": "El Objetivo de Hoy: Nuestro Mini Jira",
+    "layout": "CENTER_IMAGE_LAYOUT",
+    "content": {
+      "image_url": "assets/mini_jira_preview.png",
+      "caption": "Interfaz dinámica de gestión de tareas y tableros Kanban interactivas.",
+      "presenter_notes": "Este será nuestro producto final hoy: una aplicación frontend en React 19, estilizada con Tailwind CSS, con gestión de estado global optimizada (Zustand) y manejo de interactividad sin latencia."
+    },
+    "html": "<!-- Slide 3: CENTER_IMAGE_LAYOUT -->\n<section class='slide' id='slide-3'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>El Objetivo de Hoy: Nuestro Mini Jira</h2>\n    <div class='center-image-container reveal'>\n      <img src='assets/mini_jira_preview.png' alt='Preview Mini Jira'>\n      <p class='image-caption'>Interfaz dinámica de gestión de tareas y tableros Kanban interactivos.</p>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 4,
+    "title": "¿Qué es la Ejecución Determinista?",
+    "layout": "DEFINITION_LAYOUT",
+    "content": {
+      "term": "Ejecución Determinista (Spec-Driven)",
+      "definition": "Es el enfoque arquitectónico donde la especificación (no el código) es el artefacto primario. La IA deja de 'adivinar' layouts o lógica basándose en prompts vagos; en su lugar, compila e implementa un contrato estricto predefinido, produciendo resultados predecibles y auditables cada vez.",
+      "presenter_notes": "Definición clave. La IA en 2026 no se usa para explorar a ciegas en producción. Se usa para ejecutar contratos predefinidos. Si el resultado de la IA varía drásticamente cada vez que le pides algo, estás haciendo Vibe Coding, no Ingeniería."
+    },
+    "html": "<!-- Slide 4: DEFINITION_LAYOUT -->\n<section class='slide' id='slide-4'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>¿Qué es la Ejecución Determinista?</h2>\n    <div class='definition-card reveal'>\n      <h3 class='term'>Ejecución Determinista (Spec-Driven)</h3>\n      <p class='definition'>Es el enfoque arquitectónico donde la especificación (no el código) es el artefacto primario. La IA deja de 'adivinar' layouts o lógica basándose en prompts vagos; en su lugar, compila e implementa un contrato estricto predefinido, produciendo resultados predecibles y auditables cada vez.</p>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 5,
+    "title": "Vibe Coding Puro vs. Spec-Driven Frontend",
+    "layout": "COMPARISON_LAYOUT",
+    "content": {
+      "left_heading": "❌ Vibe Coding (Caos)",
+      "left_points": [
+        "Instrucciones vagas desde cero ('haz un dashboard bonito').",
+        "La IA adivina colores, CSS y layouts.",
+        "Múltiples iteraciones para arreglar detalles visuales.",
+        "Alucinaciones visuales y altísima deuda técnica acumulada."
+      ],
+      "right_heading": "✅ Spec-Driven + Stitch (Control)",
+      "right_points": [
+        "Exportación estructurada de Google Stitch (Tokens y HTML base).",
+        "Archivo `design.md` con valores hexadecimales y espaciados exactos.",
+        "Ejecución apegada a contratos visuales estrictos.",
+        "La IA se enfoca en lógica de estado y ensamblaje, no en inventar diseño."
+      ],
+      "presenter_notes": "El Vibe coding agota la ventana de contexto de los LLM corrigiendo CSS. El SDD le da a la IA el CSS y las reglas hechas, permitiendo que use su 'inteligencia' en la arquitectura y rendimiento."
+    },
+    "html": "<!-- Slide 5: COMPARISON_LAYOUT -->\n<section class='slide' id='slide-5'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Vibe Coding Puro vs. Spec-Driven Frontend</h2>\n    <div class='comparison reveal'>\n      <div class='comparison-side before'>\n        <h3>❌ Vibe Coding (Caos)</h3>\n        <ul>\n          <li>Instrucciones vagas desde cero ('haz un dashboard bonito').</li>\n          <li>La IA adivina colores, CSS y layouts.</li>\n          <li>Múltiples iteraciones para arreglar detalles visuales.</li>\n          <li>Alucinaciones visuales y altísima deuda técnica.</li>\n        </ul>\n      </div>\n      <div class='comparison-side after'>\n        <h3>✅ Spec-Driven + Stitch (Control)</h3>\n        <ul>\n          <li>Exportación estructurada de Google Stitch.</li>\n          <li>Archivo <code>design.md</code> con valores hexadecimales exactos.</li>\n          <li>Ejecución apegada a contratos visuales estrictos.</li>\n          <li>La IA se enfoca en lógica y ensamblaje.</li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 6,
+    "title": "Fase 1: El Puente Visual con Google Stitch",
+    "layout": "TITLE_SLIDE",
+    "content": {
+      "subtitle": "Traduciendo Pixeles a Tokens para Agentes CLI",
+      "presenter_notes": "Iniciamos la Fase 1. Ya conocemos Google Stitch de sesiones anteriores, pero hoy nos enfocaremos en sus características más avanzadas para acelerar nuestro flujo."
+    },
+    "html": "<!-- Slide 6: TITLE_SLIDE -->\n<section class='slide' id='slide-6'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <div class='badge reveal'>Fase 1</div>\n    <h1 class='reveal'>El Puente Visual con Google Stitch</h1>\n    <p class='subtitle reveal'>Traduciendo Pixeles a Tokens para Agentes CLI</p>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 7,
+    "title": "Novedades en Stitch: Modo Prototipo y Voice Canvas",
+    "layout": "FEATURE_GRID",
+    "content": {
+      "features": [
+        {
+          "name": "Rapid Prototyping (Stitch & Play)",
+          "description": "Modo prototipo interactivo. Enlaza pantallas para definir flujos de navegación sin código y presiona 'Play' para validar la UX antes de programar.",
+          "icon": "▶️"
+        },
+        {
+          "name": "Voice Canvas (Gemini Live)",
+          "description": "Edición conversacional mediante voz. Ajusta jerarquías visuales, colores y estructuras hablando directamente con el lienzo de diseño.",
+          "icon": "🎙️"
+        },
+        {
+          "name": "Generación Multi-Pantalla",
+          "description": "Crea flujos completos (hasta 5 pantallas interconectadas en un solo prompt) manteniendo coherencia de tokens de diseño.",
+          "icon": "📱"
+        },
+        {
+          "name": "Exportación Directa (design.md)",
+          "description": "Exporta la 'Verdad Visual' (colores, tipografías, sombreados) en un documento Markdown nativamente consumible por Claude Code.",
+          "icon": "📄"
+        }
+      ],
+      "presenter_notes": "Ya dominamos lo básico de Stitch. Hoy aprovecharemos sus novedades de 2026: El Modo Prototipo para probar interacciones (Stitch & Play), Voice Canvas para iterar sin teclear, y la exportación de design.md que será el mapa de nuestro agente Claude Code."
+    },
+    "html": "<!-- Slide 7: FEATURE_GRID (Novedades Stitch) -->\n<section class='slide' id='slide-7'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Novedades en Stitch: Modo Prototipo y Voice Canvas</h2>\n    <div class='feature-grid'>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>▶️</div>\n        <h3>Rapid Prototyping (Stitch & Play)</h3>\n        <p>Modo prototipo interactivo. Enlaza pantallas para definir flujos y presiona 'Play' para validar la UX antes de programar.</p>\n      </div>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>🎙️</div>\n        <h3>Voice Canvas</h3>\n        <p>Edición conversacional mediante voz con Gemini Live. Ajusta el diseño hablando directamente con el lienzo.</p>\n      </div>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>📱</div>\n        <h3>Generación Multi-Pantalla</h3>\n        <p>Crea flujos completos interconectados en un solo prompt manteniendo la coherencia de tokens de diseño.</p>\n      </div>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>📄</div>\n        <h3>Exportación Directa (design.md)</h3>\n        <p>Exporta la 'Verdad Visual' en un documento Markdown nativamente consumible por agentes como Claude Code.</p>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 8,
+    "title": "El Problema del Diseño 'A Ciegas' en IA",
+    "layout": "FEATURE_GRID",
+    "content": {
+      "features": [
+        {
+          "name": "Alucinación de UI",
+          "description": "Sin contexto visual, la IA inventa márgenes, sombras y colores genéricos en cada iteración.",
+          "icon": "👻"
+        },
+        {
+          "name": "Degradación de Tokens",
+          "description": "Corregir CSS ('hazlo un poco más azul', 'mueve a la derecha') agota rápidamente la cuota de la ventana de contexto.",
+          "icon": "📉"
+        },
+        {
+          "name": "Inconsistencia",
+          "description": "Al generar múltiples pantallas, la IA olvida los estilos de la primera, creando un producto que parece un Frankenstein.",
+          "icon": "🧩"
+        },
+        {
+          "name": "Fricción de Handoff",
+          "description": "Obliga al desarrollador a re-escribir el boilerplate visual perdiendo el beneficio de la velocidad de la IA.",
+          "icon": "⏳"
+        }
+      ],
+      "presenter_notes": "A pesar de usar IA, pedirle UI en texto crudo gasta tokens y paciencia. Por eso el export de Stitch es crítico."
+    },
+    "html": "<!-- Slide 8: FEATURE_GRID -->\n<section class='slide' id='slide-8'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>El Problema del Diseño 'A Ciegas' en IA</h2>\n    <div class='feature-grid'>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>👻</div>\n        <h3>Alucinación de UI</h3>\n        <p>Sin contexto visual, la IA inventa márgenes, sombras y colores genéricos.</p>\n      </div>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>📉</div>\n        <h3>Degradación de Tokens</h3>\n        <p>Corregir CSS manualmente agota rápidamente la cuota de la ventana de contexto.</p>\n      </div>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>🧩</div>\n        <h3>Inconsistencia</h3>\n        <p>Al generar múltiples pantallas, la IA olvida los estilos de las anteriores.</p>\n      </div>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>⏳</div>\n        <h3>Fricción de Handoff</h3>\n        <p>Obliga a re-escribir boilerplate visual perdiendo velocidad.</p>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 9,
+    "title": "Anatomía del Export de Stitch",
+    "layout": "SIDE_IMAGE_LAYOUT",
+    "content": {
+      "image_url": "assets/stitch_export_zip.png",
+      "bullets": [
+        "**Archivo ZIP Consolidado:** Contiene todos los artefactos de la generación.",
+        "**design.png:** La verdad visual. Sirve de referencia de impacto final.",
+        "**index.html:** El código base con la estructura del DOM y clases en línea.",
+        "**design.md:** La joya de la corona. El manifiesto de tokens de diseño para la IA."
+      ],
+      "presenter_notes": "Mostrar a los alumnos cómo se ve el ZIP exportado de Google Stitch. Destacar design.md."
+    },
+    "html": "<!-- Slide 9: SIDE_IMAGE_LAYOUT -->\n<section class='slide' id='slide-9'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Anatomía del Export de Stitch</h2>\n    <div class='grid-asym reveal'>\n      <img src='assets/stitch_export_zip.png' alt='Stitch Export' class='side-image'>\n      <div class='side-content'>\n        <ul>\n          <li><strong>Archivo ZIP Consolidado:</strong> Contiene todos los artefactos de la generación.</li>\n          <li><strong>design.png:</strong> La verdad visual de referencia.</li>\n          <li><strong>index.html:</strong> Código base con estructura DOM.</li>\n          <li><strong>design.md:</strong> La joya de la corona, manifiesto de tokens para la IA.</li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 10,
+    "title": "Profundizando: El archivo design.md",
+    "layout": "DEFINITION_LAYOUT",
+    "content": {
+      "term": "design.md (Manifiesto de Tokens)",
+      "definition": "Un documento Markdown estructurado específicamente para ser consumido por agentes de IA (como Claude Code). Captura todo el sistema de diseño: paleta de colores (valores HEX exactos), tipografías, escalas de espaciado, radios de borde y estados de componentes interactivos.",
+      "presenter_notes": "El design.md es la diferencia entre un asistente de código y un agente autónomo estructurado. Es texto plano, no consume memoria de visión, pero da coordenadas exactas de diseño."
+    },
+    "html": "<!-- Slide 10: DEFINITION_LAYOUT -->\n<section class='slide' id='slide-10'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Profundizando: El archivo design.md</h2>\n    <div class='definition-card reveal'>\n      <h3 class='term'>design.md (Manifiesto de Tokens)</h3>\n      <p class='definition'>Un documento Markdown estructurado para ser consumido por agentes de IA. Captura el sistema de diseño: paleta de colores (HEX), tipografías, escalas de espaciado, radios de borde y estados de componentes. Evita que la IA invente diseños en cada prompt.</p>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 11,
+    "title": "Flujo de Trabajo: De Stitch a Claude Code",
+    "layout": "STEP_BY_STEP_VERTICAL",
+    "content": {
+      "steps": [
+        {
+          "number": "1",
+          "title": "Diseño Base y Prototipado",
+          "description": "Generar, usar Voice Canvas para ajustar, y probar flujos con 'Stitch and Play'."
+        },
+        {
+          "number": "2",
+          "title": "Exportación ZIP",
+          "description": "Descargar el paquete consolidado de assets (HTML, PNG, design.md)."
+        },
+        {
+          "number": "3",
+          "title": "Inyección de Contexto",
+          "description": "Mover el archivo `design.md` a la raíz del repositorio del proyecto React."
+        },
+        {
+          "number": "4",
+          "title": "Orquestación en Claude Code",
+          "description": "Instruir a Claude Code a referenciar ESTRICTAMENTE `design.md` al programar los componentes de Tailwind."
+        }
+      ],
+      "presenter_notes": "Este es el flujo que elimina la fricción de Handoff (diseño a código). Hacemos que la IA absorba el CSS generado matemáticamente por Stitch a través del markdown."
+    },
+    "html": "<!-- Slide 11: STEP_BY_STEP_VERTICAL -->\n<section class='slide' id='slide-11'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Flujo de Trabajo: De Stitch a Claude Code</h2>\n    <div class='vertical-steps reveal'>\n      <div class='step-item'>\n        <div class='step-icon'>1</div>\n        <div class='step-content'>\n          <h3>Diseño Base y Prototipado</h3>\n          <p>Generar, ajustar con Voice Canvas y validar flujos en modo prototipo.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>2</div>\n        <div class='step-content'>\n          <h3>Exportación ZIP</h3>\n          <p>Descargar el paquete consolidado de assets y extraerlo localmente.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>3</div>\n        <div class='step-content'>\n          <h3>Inyección de Contexto</h3>\n          <p>Mover el archivo <code>design.md</code> a la raíz del repositorio de React.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>4</div>\n        <div class='step-content'>\n          <h3>Orquestación en Claude</h3>\n          <p>Instruir a Claude Code a referenciar estrictamente <code>design.md</code> al programar.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 12,
+    "title": "Fase 2: Configuración del Cerebro Agéntico",
+    "layout": "TITLE_SLIDE",
+    "content": {
+      "subtitle": "Preparando el Entorno y las Reglas de Negocio en CLAUDE.md",
+      "presenter_notes": "Pasamos a la Fase 2. El setup de las reglas maestras (CLAUDE.md) y de seguridad (.claudeignore) específicas para nuestro entorno de Jira."
+    },
+    "html": "<!-- Slide 12: TITLE_SLIDE -->\n<section class='slide' id='slide-12'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <div class='badge reveal'>Fase 2</div>\n    <h1 class='reveal'>Configuración del Cerebro Agéntico</h1>\n    <p class='subtitle reveal'>Preparando el Entorno y las Reglas de Negocio</p>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 13,
+    "title": "Ajustando CLAUDE.md para nuestro Mini Jira",
+    "layout": "STAIRCASE_PROCESS",
+    "content": {
+      "steps": [
+        {
+          "number": "01",
+          "title": "Inyección de design.md",
+          "description": "Regla estricta: 'Referencia siempre `design.md`. NUNCA inventes colores o espaciados. Usa los tokens HEX y espaciados exactos definidos ahí.'"
+        },
+        {
+          "number": "02",
+          "title": "Stack Tecnológico Específico",
+          "description": "Obligar al agente a usar React 19 (ej. `useOptimistic`), Tailwind CSS para estilos, y Zustand para el manejo de estado global del Kanban."
+        },
+        {
+          "number": "03",
+          "title": "Reglas de Componentes (Atomic Design)",
+          "description": "Forzar la separación de responsabilidades: Componentes puramente presentacionales (`TaskCard`) separados de contenedores lógicos (`KanbanBoard`)."
+        }
+      ],
+      "presenter_notes": "Ya sabemos qué es CLAUDE.md. Lo importante hoy es QUÉ inyectarle para este proyecto en particular. Sin estas tres reglas, Claude inventará colores, usará Context nativo (matando el rendimiento) y mezclará lógica con UI."
+    },
+    "html": "<!-- Slide 13: STAIRCASE_PROCESS (Ajustes CLAUDE.md) -->\n<section class='slide' id='slide-13'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Ajustando CLAUDE.md para nuestro Mini Jira</h2>\n    <div class='stair-list reveal'>\n      <div class='stair-step'>\n        <div class='stair-num'>01</div>\n        <div class='stair-content'>\n          <h3>Inyección de design.md</h3>\n          <p>Regla estricta: 'Referencia siempre <code>design.md</code>. NUNCA inventes colores o espaciados. Usa los tokens definidos ahí.'</p>\n        </div>\n      </div>\n      <div class='stair-step'>\n        <div class='stair-num'>02</div>\n        <div class='stair-content'>\n          <h3>Stack Tecnológico Específico</h3>\n          <p>Obligar el uso de React 19 (<code>useOptimistic</code>), Tailwind CSS para UI y Zustand para el estado global del Kanban.</p>\n        </div>\n      </div>\n      <div class='stair-step'>\n        <div class='stair-num'>03</div>\n        <div class='stair-content'>\n          <h3>Reglas de Componentes</h3>\n          <p>Forzar Atomic Design: Separar componentes presentacionales (<code>TaskCard</code>) de los contenedores lógicos (<code>KanbanBoard</code>).</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 14,
+    "title": "Mejores Prácticas: Forjando CLAUDE.md",
+    "layout": "COMPARISON_LAYOUT",
+    "content": {
+      "left_heading": "✅ QUÉ INCLUIR",
+      "left_points": [
+        "Comandos Bash que Claude no pueda adivinar (ej. scripts de NPM específicos).",
+        "Reglas de estilo que difieran de los estándares.",
+        "Obligatoriedad de referenciar `design.md`.",
+        "Guías de convenciones del repositorio (nomenclatura de ramas, PRs)."
+      ],
+      "right_heading": "❌ QUÉ EXCLUIR",
+      "right_points": [
+        "Cualquier cosa que Claude pueda leer directamente del código fuente.",
+        "Documentación larga o tutoriales de APIs.",
+        "Convenciones de lenguaje estándar que los LLMs ya conocen.",
+        "Descripciones archivo-por-archivo del proyecto (saturan los tokens)."
+      ],
+      "presenter_notes": "Regla de oro: Un CLAUDE.md inflado hace que la IA ignore instrucciones críticas por ruido. Si Claude ya sabe hacer algo de forma nativa, no lo pongas en el archivo."
+    },
+    "html": "<!-- Slide 14: COMPARISON_LAYOUT -->\n<section class='slide' id='slide-14'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Mejores Prácticas: Forjando CLAUDE.md</h2>\n    <div class='comparison reveal'>\n      <div class='comparison-side before'>\n        <h3>✅ QUÉ INCLUIR</h3>\n        <ul>\n          <li>Comandos Bash específicos (NPM scripts).</li>\n          <li>Reglas de estilo personalizadas.</li>\n          <li>Obligatoriedad de referenciar <code>design.md</code>.</li>\n          <li>Convenciones críticas del repositorio.</li>\n        </ul>\n      </div>\n      <div class='comparison-side after'>\n        <h3>❌ QUÉ EXCLUIR</h3>\n        <ul>\n          <li>Datos obvios deducibles del código fuente.</li>\n          <li>Documentación extensa de APIs.</li>\n          <li>Convenciones estándar de JavaScript/React.</li>\n          <li>Listas exhaustivas archivo-por-archivo.</li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 15,
+    "title": "Instrucciones de Seguridad: Configurando .claudeignore",
+    "layout": "FLOW_DIAGRAM",
+    "content": {
+      "steps": [
+        "1. Crear archivo `.claudeignore` en la raíz del proyecto (Igual a .gitignore)",
+        "2. Bloquear secretos: Añadir `.env*` para ocultar claves API, tokens y URLs de BD",
+        "3. Optimizar Tokens: Ocultar carpetas pesadas/irrelevantes como `node_modules/` o `dist/`",
+        "4. Validar Blindaje: Ejecutar un prompt intentando leer `.env`. Si falla, el entorno es seguro."
+      ],
+      "presenter_notes": "Ya conocemos la teoría del .claudeignore. Aquí están las instrucciones prácticas para aplicarlo HOY en nuestro proyecto. Sin este paso, el agente podría absorber claves de bases de datos y filtrarlas al modelo."
+    },
+    "html": "<!-- Slide 15: FLOW_DIAGRAM (.claudeignore actions) -->\n<section class='slide' id='slide-15'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Instrucciones de Seguridad: Configurando .claudeignore</h2>\n    <div class='flow-container reveal'>\n      <div class='flow-step'>\n        <div class='number'>1</div>\n        <h3>Crear Archivo</h3>\n        <p>Generar <code>.claudeignore</code> en la raíz del workspace.</p>\n      </div>\n      <div class='flow-arrow'>➔</div>\n      <div class='flow-step'>\n        <div class='number'>2</div>\n        <h3>Bloquear Secretos</h3>\n        <p>Añadir <code>.env*</code> para ocultar credenciales y API keys.</p>\n      </div>\n      <div class='flow-arrow'>➔</div>\n      <div class='flow-step'>\n        <div class='number'>3</div>\n        <h3>Ahorrar Tokens</h3>\n        <p>Ocultar <code>node_modules/</code> y builds generados.</p>\n      </div>\n      <div class='flow-arrow'>➔</div>\n      <div class='flow-step'>\n        <div class='number'>4</div>\n        <h3>Validar (VERIFY)</h3>\n        <p>Probar si Claude puede leer los secretos. Debe fallar.</p>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 16,
+    "title": "🛠️ Actividad 1: Setup del Workspace",
+    "layout": "STEP_BY_STEP_VERTICAL",
+    "content": {
+      "steps": [
+        {
+          "number": "1",
+          "title": "Crear Proyecto Base y Blindaje",
+          "description": "Ejecuta en terminal: `npm create vite@latest mini-jira -- --template react-ts`, añade Tailwind y crea el archivo `.claudeignore` aislando `.env`."
+        },
+        {
+          "number": "2",
+          "title": "Importar Arsenal SDD",
+          "description": "Copia `specs.md` y `backlog.md` (de la Lección 3) a la raíz del proyecto."
+        },
+        {
+          "number": "3",
+          "title": "Importar Assets Stitch",
+          "description": "Extrae el ZIP de Google Stitch y coloca `design.md` y `design.png` en la raíz."
+        },
+        {
+          "number": "4",
+          "title": "Forjar el CLAUDE.md",
+          "description": "Pide a Claude que autogenere el archivo de reglas basándose en `design.md` y `specs.md`."
+        }
+      ],
+      "presenter_notes": "Actividad práctica para los alumnos. Indicarles que el objetivo no es escribir boilerplates, sino preparar el terreno para que la IA actúe de manera estructurada."
+    },
+    "html": "<!-- Slide 16: STEP_BY_STEP_VERTICAL -->\n<section class='slide' id='slide-16'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>🛠️ Actividad 1: Setup del Workspace</h2>\n    <div class='vertical-steps reveal'>\n      <div class='step-item'>\n        <div class='step-icon'>1</div>\n        <div class='step-content'>\n          <h3>Proyecto Base y Blindaje</h3>\n          <p>Inicializa Vite/React/Tailwind y crea el <code>.claudeignore</code>.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>2</div>\n        <div class='step-content'>\n          <h3>Importar Arsenal SDD</h3>\n          <p>Copia <code>specs.md</code> y <code>backlog.md</code> a la raíz del proyecto.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>3</div>\n        <div class='step-content'>\n          <h3>Importar Assets Stitch</h3>\n          <p>Mueve el archivo <code>design.md</code> y las referencias PNG a la raíz.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>4</div>\n        <div class='step-content'>\n          <h3>Forjar CLAUDE.md</h3>\n          <p>Usa la IA para redactar el manifiesto basado en las reglas del proyecto.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 17,
+    "title": "🛠️ Prompt: Forjando el Cerebro",
+    "layout": "QUOTE_SLIDE",
+    "content": {
+      "quote": "Actúa como Tech Lead. Acabo de crear este proyecto Vite. Revisa el archivo 'design.md' (exportado de Stitch) y nuestras historias en 'backlog.md'. Crea el archivo 'CLAUDE.md' con las reglas globales del proyecto. Regla estricta: NUNCA inventes colores ni espaciados, usa SOLO los definidos en 'design.md' con Tailwind. Detente cuando el archivo esté creado.",
+      "author": "Ingreso en la Terminal de Claude Code",
+      "presenter_notes": "Los alumnos deben ejecutar la herramienta `claude` en terminal e ingresar este prompt. El objetivo es que la IA cree sus propias reglas de auto-gobierno."
+    },
+    "html": "<!-- Slide 17: QUOTE_SLIDE -->\n<section class='slide' id='slide-17'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>🛠️ Prompt: Forjando el Cerebro</h2>\n    <div class='quote-container reveal'>\n      <div class='quote-text'>\"Actúa como Tech Lead. Revisa 'design.md' y 'backlog.md'. Crea el archivo 'CLAUDE.md' con las reglas globales. Regla estricta: NUNCA inventes colores, usa SOLO los definidos en 'design.md' con Tailwind. Detente cuando el archivo esté creado.\"</div>\n      <div class='quote-author'>Ingreso en la CLI de Claude Code</div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 18,
+    "title": "Fase 3: Estado, Rendimiento y la Entrevista Socrática",
+    "layout": "TITLE_SLIDE",
+    "content": {
+      "subtitle": "Tomando Decisiones Arquitectónicas antes de Codificar",
+      "presenter_notes": "Pasamos a la Fase 3. Antes de generar el primer componente de React, debemos resolver un problema crítico arquitectónico: cómo manejar el estado de la aplicación Kanban sin destruir el rendimiento."
+    },
+    "html": "<!-- Slide 18: TITLE_SLIDE -->\n<section class='slide' id='slide-18'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <div class='badge reveal'>Fase 3</div>\n    <h1 class='reveal'>Estado, Rendimiento y la Entrevista Socrática</h1>\n    <p class='subtitle reveal'>Tomando Decisiones Arquitectónicas antes de Codificar</p>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 19,
+    "title": "El Cuello de Botella del Estado en React",
+    "layout": "DEFINITION_LAYOUT",
+    "content": {
+      "term": "Re-renderizados en Cascada",
+      "definition": "En aplicaciones altamente interactivas (como un Kanban drag-and-drop), una mala arquitectura de estado provoca que un cambio menor (ej. mover una tarjeta) obligue a que TODA la pantalla vuelva a dibujarse. Esto consume CPU, drena la batería y crea latencia percibida (lag) en la interfaz de usuario.",
+      "presenter_notes": "Problem-First: Explicar que la IA generará código que funciona, pero si no se le restringe, usará patrones nativos que no escalan en producción para apps pesadas."
+    },
+    "html": "<!-- Slide 19: DEFINITION_LAYOUT -->\n<section class='slide' id='slide-19'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>El Cuello de Botella del Estado en React</h2>\n    <div class='definition-card reveal'>\n      <h3 class='term'>Re-renderizados en Cascada</h3>\n      <p class='definition'>En aplicaciones altamente interactivas, una mala arquitectura de estado provoca que un cambio menor (ej. mover una tarjeta) obligue a que TODA la pantalla vuelva a dibujarse. Esto genera latencia severa (lag) y mala experiencia de usuario.</p>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 20,
+    "title": "React Context Nativo vs. Zustand",
+    "layout": "COMPARISON_LAYOUT",
+    "content": {
+      "left_heading": "⚠️ React Context",
+      "left_points": [
+        "Actualizaciones monolíticas en todo el árbol de componentes.",
+        "Re-renderiza el 100% de los consumidores suscritos ante cualquier cambio.",
+        "Provoca cuellos de botella severos en tableros Kanban interactivos.",
+        "Requiere mitigación manual intensiva (`useMemo`, contextos divididos)."
+      ],
+      "right_heading": "🚀 Zustand",
+      "right_points": [
+        "Estado global granular e independiente del árbol de componentes.",
+        "Utiliza el patrón de Selector Hooks, suscribiendo solo al dato necesario.",
+        "Elimina renderizados en cascada innecesarios casi por completo.",
+        "Estándar actual de la industria para alto rendimiento en React 19."
+      ],
+      "presenter_notes": "Comparativa directa. Context es bueno para datos de baja frecuencia (Temas oscuro/claro, Auth). Zustand es el rey para datos de alta mutación como drag and drop en Jira."
+    },
+    "html": "<!-- Slide 20: COMPARISON_LAYOUT -->\n<section class='slide' id='slide-20'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>React Context Nativo vs. Zustand</h2>\n    <div class='comparison reveal'>\n      <div class='comparison-side before'>\n        <h3>⚠️ React Context</h3>\n        <ul>\n          <li>Actualizaciones monolíticas en todo el árbol.</li>\n          <li>Re-renderiza el 100% de los consumidores.</li>\n          <li>Cuello de botella en tableros interactivos (Kanban).</li>\n          <li>Requiere alta optimización manual.</li>\n        </ul>\n      </div>\n      <div class='comparison-side after'>\n        <h3>🚀 Zustand</h3>\n        <ul>\n          <li>Estado global granular (Selector Hooks).</li>\n          <li>Suscribe componentes SOLO al dato necesario.</li>\n          <li>Elimina renderizados en cascada innecesarios.</li>\n          <li>Estándar de alto rendimiento en React 19.</li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 21,
+    "title": "Inversión de Control: El Enfoque Socrático",
+    "layout": "FLOW_DIAGRAM",
+    "content": {
+      "steps": [
+        "Prompt de Inversión (Pedirle a la IA que asuma rol de Arquitecto)",
+        "Herramienta AskUserQuestion (La IA entrevista al desarrollador)",
+        "Toma de Decisión Humana (Votación o evaluación de trade-offs)",
+        "Instalación y Configuración Autónoma (La IA ejecuta la decisión)"
+      ],
+      "presenter_notes": "Esta es una técnica agéntica avanzada. En lugar de darle órdenes ciegas al agente, delegamos el rol analítico. La IA nos presenta opciones y nosotros retenemos el control de la arquitectura."
+    },
+    "html": "<!-- Slide 21: FLOW_DIAGRAM -->\n<section class='slide' id='slide-21'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Inversión de Control: El Enfoque Socrático</h2>\n    <div class='flow-container reveal'>\n      <div class='flow-step'>\n        <div class='number'>1</div>\n        <h3>Prompt Inverso</h3>\n        <p>Pedir a la IA el rol de Arquitecto.</p>\n      </div>\n      <div class='flow-arrow'>➔</div>\n      <div class='flow-step'>\n        <div class='number'>2</div>\n        <h3>Entrevista</h3>\n        <p>Uso de AskUserQuestion hacia el Dev.</p>\n      </div>\n      <div class='flow-arrow'>➔</div>\n      <div class='flow-step'>\n        <div class='number'>3</div>\n        <h3>Decisión</h3>\n        <p>El humano evalúa trade-offs y elige.</p>\n      </div>\n      <div class='flow-arrow'>➔</div>\n      <div class='flow-step'>\n        <div class='number'>4</div>\n        <h3>Ejecución</h3>\n        <p>Instalación y andamiaje autónomo.</p>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 22,
+    "title": "🛠️ Actividad 2: Entrevista Socrática",
+    "layout": "STEP_BY_STEP_VERTICAL",
+    "content": {
+      "steps": [
+        {
+          "number": "1",
+          "title": "Invocar al Agente",
+          "description": "Mantener activa la sesión de Claude Code en la terminal del proyecto."
+        },
+        {
+          "number": "2",
+          "title": "Ejecutar Prompt Socrático",
+          "description": "Ingresar el prompt instruyendo a la IA a hacer una pregunta de opción múltiple sobre el estado global."
+        },
+        {
+          "number": "3",
+          "title": "Evaluar Opciones",
+          "description": "Leer las opciones de arquitectura propuestas por Claude (Context vs Zustand) y elegir la opción de alto rendimiento."
+        },
+        {
+          "number": "4",
+          "title": "Generar Store",
+          "description": "Responder a la IA para que andamie el archivo `store/useKanbanStore.ts` y valide la estructura HUMANAmente."
+        }
+      ],
+      "presenter_notes": "Actividad guiada. Aquí los alumnos interactúan con Claude no como un teclado inteligente, sino como un consultor técnico."
+    },
+    "html": "<!-- Slide 22: STEP_BY_STEP_VERTICAL -->\n<section class='slide' id='slide-22'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>🛠️ Actividad 2: Entrevista Socrática</h2>\n    <div class='vertical-steps reveal'>\n      <div class='step-item'>\n        <div class='step-icon'>1</div>\n        <div class='step-content'>\n          <h3>Invocar al Agente</h3>\n          <p>Abre la terminal integrada en tu IDE y asegura que Claude esté activo.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>2</div>\n        <div class='step-content'>\n          <h3>Ejecutar Prompt Socrático</h3>\n          <p>Envía la instrucción para que la IA actúe como Arquitecto y haga preguntas.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>3</div>\n        <div class='step-content'>\n          <h3>Evaluar Opciones</h3>\n          <p>Analiza los pros y contras presentados por la IA sobre la gestión del estado.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>4</div>\n        <div class='step-content'>\n          <h3>Generar Store</h3>\n          <p>Elige Zustand y permite que Claude instale e inicialice el código del Store.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 23,
+    "title": "🛠️ Prompt: El Rol Socrático",
+    "layout": "QUOTE_SLIDE",
+    "content": {
+      "quote": "Asume el rol de Arquitecto de Software. Construiremos el estado de tareas de nuestro Mini Jira. Para evitar la penalización de rendimiento del React Context nativo, evaluamos usar Zustand. Hazme 1 pregunta de opción múltiple usando la herramienta 'AskUserQuestion' sobre la estructura inicial de nuestro Store (ej. manejo de columnas, drag and drop). Espera mi respuesta antes de escribir cualquier código.",
+      "author": "Táctica de Alineación Arquitectónica",
+      "presenter_notes": "Este prompt obliga al modelo a detenerse y consultar antes de saturar el contexto con código irrelevante. Enfatizar la frase 'Espera mi respuesta antes de escribir'."
+    },
+    "html": "<!-- Slide 23: QUOTE_SLIDE -->\n<section class='slide' id='slide-23'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>🛠️ Prompt: El Rol Socrático</h2>\n    <div class='quote-container reveal'>\n      <div class='quote-text'>\"Asume el rol de Arquitecto. Evaluamos usar Zustand para evitar caídas de rendimiento. Hazme 1 pregunta de opción múltiple usando 'AskUserQuestion' sobre la estructura del Store. Espera mi respuesta antes de escribir cualquier código.\"</div>\n      <div class='quote-author'>Táctica de Alineación Arquitectónica</div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 24,
+    "title": "Fase 4: Atomic Design y Optimización de Memoria",
+    "layout": "TITLE_SLIDE",
+    "content": {
+      "subtitle": "Gestionando la Ventana de Contexto del LLM",
+      "presenter_notes": "Fase 4. Ya tenemos las reglas y la arquitectura de estado. Ahora vamos a generar los componentes UI. La clave aquí es hacerlo en bloques atómicos para no 'quebrar' la memoria de la IA."
+    },
+    "html": "<!-- Slide 24: TITLE_SLIDE -->\n<section class='slide' id='slide-24'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <div class='badge reveal'>Fase 4</div>\n    <h1 class='reveal'>Atomic Design y Optimización de Memoria</h1>\n    <p class='subtitle reveal'>Gestionando la Ventana de Contexto del LLM</p>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 25,
+    "title": "El Problema: La Amnesia Agéntica",
+    "layout": "DEFINITION_LAYOUT",
+    "content": {
+      "term": "Amnesia Agéntica (Lost in the Middle)",
+      "definition": "Fenómeno que ocurre cuando la ventana de contexto de un LLM se satura con código de múltiples iteraciones, lecturas de archivos extensos y correcciones pasadas. La IA comienza a 'olvidar' instrucciones cruciales ubicadas en el medio del historial (como las reglas de CLAUDE.md), produciendo errores de código y alucinaciones catastróficas.",
+      "presenter_notes": "Si le pides a Claude 'constrúyeme todo el JIRA', leerá 50 archivos, escribirá 2000 líneas, fallará a la mitad y cuando trates de arreglarlo, su memoria colapsará. La optimización de recursos es vital."
+    },
+    "html": "<!-- Slide 25: DEFINITION_LAYOUT -->\n<section class='slide' id='slide-25'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>El Problema: La Amnesia Agéntica</h2>\n    <div class='definition-card reveal'>\n      <h3 class='term'>Amnesia Agéntica (Lost in the Middle)</h3>\n      <p class='definition'>Fenómeno que ocurre cuando el contexto del LLM se satura con excesivas lecturas y correcciones pasadas. La IA comienza a 'olvidar' reglas de CLAUDE.md, produciendo errores de sintaxis y alucinaciones debido a la saturación de memoria.</p>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 26,
+    "title": "Solución: El Patrón Document & Clear",
+    "layout": "FLOW_DIAGRAM",
+    "content": {
+      "steps": [
+        "Definir Prompts de Alcance Reducido (Un solo componente a la vez)",
+        "Validar Componente Generado (Human in the Loop, Framework VERIFY)",
+        "Consolidar Cambios (Asegurar que el código funciona y hace commit)",
+        "Ejecutar el comando /clear (Vaciar el historial inútil del agente)"
+      ],
+      "presenter_notes": "Esta es la regla de oro para el rendimiento agéntico. Una vez que un componente funciona, la conversación que llevó a crearlo es basura. Se borra el chat con `/clear`, Claude lee el código nuevo y se empieza fresco."
+    },
+    "html": "<!-- Slide 26: FLOW_DIAGRAM -->\n<section class='slide' id='slide-26'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Solución: El Patrón Document & Clear</h2>\n    <div class='flow-container reveal'>\n      <div class='flow-step'>\n        <div class='number'>1</div>\n        <h3>Ejecución Atómica</h3>\n        <p>Un solo componente por Prompt.</p>\n      </div>\n      <div class='flow-arrow'>➔</div>\n      <div class='flow-step'>\n        <div class='number'>2</div>\n        <h3>Verificación</h3>\n        <p>Humano revisa y prueba el código.</p>\n      </div>\n      <div class='flow-arrow'>➔</div>\n      <div class='flow-step'>\n        <div class='number'>3</div>\n        <h3>Consolidación</h3>\n        <p>El código funcional se guarda localmente.</p>\n      </div>\n      <div class='flow-arrow'>➔</div>\n      <div class='flow-step'>\n        <div class='number'>4</div>\n        <h3>Comando /clear</h3>\n        <p>Resetear historial para recuperar Tokens.</p>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 27,
+    "title": "Atomic Design Dirigido por IA",
+    "layout": "STAIRCASE_PROCESS",
+    "content": {
+      "steps": [
+        {
+          "number": "01",
+          "title": "Átomos y Moléculas (Layout Base)",
+          "description": "Se solicita a la IA construir la carcasa y la navegación lateral aislando la lógica. Estrictamente ligado a Tailwind y `design.md`."
+        },
+        {
+          "number": "02",
+          "title": "Organismos (Tarjetas Kanban)",
+          "description": "Construcción independiente de `TaskCard.tsx` aplicando tokens visuales de sombras y bordes pre-aprobados."
+        },
+        {
+          "number": "03",
+          "title": "Templates (Ensamblaje del Tablero)",
+          "description": "Se unen los componentes anteriores en `KanbanBoard.tsx`. La IA ensambla piezas que ya han sido limpiadas y validadas."
+        }
+      ],
+      "presenter_notes": "Divulgación progresiva. Este es el mapa de ruta para los siguientes 2 prompts. Al ir de lo pequeño a lo grande, garantizamos tiempos de respuesta de segundos, no minutos."
+    },
+    "html": "<!-- Slide 27: STAIRCASE_PROCESS -->\n<section class='slide' id='slide-27'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Atomic Design Dirigido por IA</h2>\n    <div class='stair-list reveal'>\n      <div class='stair-step'>\n        <div class='stair-num'>01</div>\n        <div class='stair-content'>\n          <h3>Átomos y Moléculas</h3>\n          <p>Construir Sidebar y carcasa base aislando la lógica (Uso estricto de design.md).</p>\n        </div>\n      </div>\n      <div class='stair-step'>\n        <div class='stair-num'>02</div>\n        <div class='stair-content'>\n          <h3>Organismos Independientes</h3>\n          <p>Construcción paralela de TaskCards aplicando sombras y estilos pre-aprobados.</p>\n        </div>\n      </div>\n      <div class='stair-step'>\n        <div class='stair-num'>03</div>\n        <div class='stair-content'>\n          <h3>Ensamblaje (Templates)</h3>\n          <p>Unir componentes aislados en el KanbanBoard general para formar la pantalla completa.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 28,
+    "title": "🛠️ Actividad 3.1: Construcción del Layout",
+    "layout": "STEP_BY_STEP_VERTICAL",
+    "content": {
+      "steps": [
+        {
+          "number": "1",
+          "title": "Levantar Servidor",
+          "description": "Los alumnos ejecutan `npm run dev` para visualizar los cambios en tiempo real en el navegador."
+        },
+        {
+          "number": "2",
+          "title": "Aislar Scope",
+          "description": "Instruir a Claude Code que se enfoque SOLAMENTE en el esqueleto de la aplicación (Sidebar y Main Layout)."
+        },
+        {
+          "number": "3",
+          "title": "Verificar Fidelidad Visual",
+          "description": "Comprobar que Claude haya aplicado exactamente los colores hexadecimales descritos en el archivo `design.md`."
+        }
+      ],
+      "presenter_notes": "Ejecutaremos el primer átomo. Al pedir solo el layout, Claude será súper rápido. Los estudiantes verán la magia de la inyección de design.md al instante en Vite."
+    },
+    "html": "<!-- Slide 28: STEP_BY_STEP_VERTICAL -->\n<section class='slide' id='slide-28'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>🛠️ Actividad 3.1: Construcción del Layout</h2>\n    <div class='vertical-steps reveal'>\n      <div class='step-item'>\n        <div class='step-icon'>1</div>\n        <div class='step-content'>\n          <h3>Levantar Servidor</h3>\n          <p>Ejecutar <code>npm run dev</code> para HMR y validación visual inmediata.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>2</div>\n        <div class='step-content'>\n          <h3>Aislar Scope (Atómico)</h3>\n          <p>Pedir a la IA construir SOLAMENTE el Sidebar y la estructura contenedora principal.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>3</div>\n        <div class='step-content'>\n          <h3>Verificar Fidelidad</h3>\n          <p>Comprobar que Tailwind esté utilizando los tokens extraídos de Google Stitch.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 29,
+    "title": "🛠️ Prompt 3.1: Generación UI Pura",
+    "layout": "QUOTE_SLIDE",
+    "content": {
+      "quote": "Basado en 'design.png' y los tokens estrictos de 'design.md', construye la estructura visual atómica del `Sidebar.tsx` (lista de proyectos) y el `Layout` general. Genera solo UI pura utilizando Tailwind CSS, usa datos 'quemados' (mock) por ahora y sin conectarlo a lógica compleja.",
+      "author": "Práctica de Ejecución Determinista",
+      "presenter_notes": "Asegúrate de que los alumnos ejecuten este prompt. Remarcar la importancia de pedir 'Solo UI Pura' y referenciar a design.md explícitamente."
+    },
+    "html": "<!-- Slide 29: QUOTE_SLIDE -->\n<section class='slide' id='slide-29'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>🛠️ Prompt 3.1: Generación UI Pura</h2>\n    <div class='quote-container reveal'>\n      <div class='quote-text'>\"Basado en 'design.png' y los tokens de 'design.md', construye el `Sidebar.tsx` y el `Layout` general. Genera solo UI pura con Tailwind, usa datos mock y sin conectar lógicas complejas.\"</div>\n      <div class='quote-author'>Práctica de Ejecución Determinista</div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 30,
+    "title": "🛠️ Actividad 3.2: Limpieza y Kanban Board",
+    "layout": "STEP_BY_STEP_VERTICAL",
+    "content": {
+      "steps": [
+        {
+          "number": "1",
+          "title": "Limpiar Historial",
+          "description": "Crucial: Ejecutar el comando `/clear` en Claude Code para restablecer la memoria de la IA."
+        },
+        {
+          "number": "2",
+          "title": "Referenciar Mock Data",
+          "description": "Apuntar a la IA hacia la estructura de datos que se definió en `specs.md`."
+        },
+        {
+          "number": "3",
+          "title": "Construir Área Principal",
+          "description": "Generar los componentes `TaskCard.tsx` y ensamblar el `KanbanBoard.tsx` de 3 columnas."
+        }
+      ],
+      "presenter_notes": "Es el momento de demostrar el patrón /clear. Si no limpian, Claude se confundirá con los archivos del Layout creados en el paso anterior y quemará más tokens."
+    },
+    "html": "<!-- Slide 30: STEP_BY_STEP_VERTICAL -->\n<section class='slide' id='slide-30'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>🛠️ Actividad 3.2: Limpieza y Kanban</h2>\n    <div class='vertical-steps reveal'>\n      <div class='step-item'>\n        <div class='step-icon'>1</div>\n        <div class='step-content'>\n          <h3>Limpiar Historial (/clear)</h3>\n          <p>Ejecutar <code>/clear</code> en CLI para evitar la Amnesia Agéntica y ahorrar tokens.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>2</div>\n        <div class='step-content'>\n          <h3>Referenciar Data</h3>\n          <p>Recordar a la IA que use la estructura base definida en <code>specs.md</code>.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>3</div>\n        <div class='step-content'>\n          <h3>Construir Tablero</h3>\n          <p>Desarrollar y ensamblar <code>TaskCard.tsx</code> dentro del grid de <code>KanbanBoard.tsx</code>.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 31,
+    "title": "🛠️ Prompt 3.2: El Tablero Interactivo",
+    "layout": "QUOTE_SLIDE",
+    "content": {
+      "quote": "Con el contexto base restablecido por CLAUDE.md, enfócate en el área principal. Crea el componente `TaskCard.tsx` y el `KanbanBoard.tsx` con 3 columnas (Por hacer, En progreso, Completado). Lee `specs.md` para la estructura de datos interna y `design.md` para redondear bordes y aplicar sombras exactas.",
+      "author": "Ensamblaje Component-Driven",
+      "presenter_notes": "Con este prompt, la UI queda finalizada estáticamente. Los alumnos deben observar que Claude utiliza el diseño de Stitch de manera predecible."
+    },
+    "html": "<!-- Slide 31: QUOTE_SLIDE -->\n<section class='slide' id='slide-31'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>🛠️ Prompt 3.2: El Tablero Interactivo</h2>\n    <div class='quote-container reveal'>\n      <div class='quote-text'>\"Con el contexto base restablecido, crea `TaskCard.tsx` y `KanbanBoard.tsx` (3 columnas). Lee `specs.md` para la estructura de los datos y `design.md` para replicar las sombras, colores y bordes exactos.\"</div>\n      <div class='quote-author'>Ensamblaje Component-Driven</div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 32,
+    "title": "Fase 5: Interactividad y Experiencia de Usuario",
+    "layout": "TITLE_SLIDE",
+    "content": {
+      "subtitle": "Mitigando Latencia con Datos y React 19",
+      "presenter_notes": "Fase final. Ya tenemos la UI ensamblada atómicamente y conectada al diseño visual de Stitch. Ahora daremos vida a los datos con estado interactivo y optimización de latencia."
+    },
+    "html": "<!-- Slide 32: TITLE_SLIDE -->\n<section class='slide' id='slide-32'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <div class='badge reveal'>Fase 5</div>\n    <h1 class='reveal'>Interactividad y Experiencia de Usuario</h1>\n    <p class='subtitle reveal'>Mitigando Latencia con Datos y React 19</p>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 33,
+    "title": "El Problema de la Latencia de Red",
+    "layout": "DEFINITION_LAYOUT",
+    "content": {
+      "term": "Bloqueo por Sincronización Server-Client",
+      "definition": "En una aplicación tradicional, si el usuario mueve una tarjeta de 'Por Hacer' a 'Hecho', la interfaz 'se congela' o muestra un spinner (loading) esperando la respuesta (round-trip) del backend en la BD. Esto rompe la ilusión de inmediatez y causa fricción en la Experiencia de Usuario (UX).",
+      "presenter_notes": "Problem-First: ¿Por qué nos importa React 19? Porque esperar 700ms por cada click de red en un Jira mata la productividad y se siente viejo."
+    },
+    "html": "<!-- Slide 33: DEFINITION_LAYOUT -->\n<section class='slide' id='slide-33'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>El Problema de la Latencia de Red</h2>\n    <div class='definition-card reveal'>\n      <h3 class='term'>Bloqueo Síncrono Server-Client</h3>\n      <p class='definition'>Si al mover una tarjeta Kanban la interfaz espera la respuesta del backend (BD) para actualizarse visualmente, se percibe un retraso (lag/spinner) que rompe la fluidez operativa y degrada la Experiencia de Usuario.</p>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 34,
+    "title": "¿Qué es Optimistic UI?",
+    "layout": "FLOW_DIAGRAM",
+    "content": {
+      "steps": [
+        "Usuario interactúa (Ej. Mueve Tarjeta)",
+        "Actualización Visual Inmediata (0ms de espera, asumiendo éxito)",
+        "Llamada Asíncrona en Background (El servidor procesa el request)",
+        "Consolidación o Rollback (Si el servidor falla, se revierte visualmente)"
+      ],
+      "presenter_notes": "La solución: IU Optimista. Creer en la intención del usuario y pintar rápido. Si la base de datos devuelve error, la UI hace 'rollback' silenciosamente."
+    },
+    "html": "<!-- Slide 34: FLOW_DIAGRAM -->\n<section class='slide' id='slide-34'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>¿Qué es Optimistic UI?</h2>\n    <div class='flow-container reveal'>\n      <div class='flow-step'>\n        <div class='number'>1</div>\n        <h3>Acción</h3>\n        <p>Usuario mueve la Tarjeta Kanban.</p>\n      </div>\n      <div class='flow-arrow'>➔</div>\n      <div class='flow-step'>\n        <div class='number'>2</div>\n        <h3>Actualización Optimista</h3>\n        <p>La UI asume el éxito al instante (0ms).</p>\n      </div>\n      <div class='flow-arrow'>➔</div>\n      <div class='flow-step'>\n        <div class='number'>3</div>\n        <h3>Petición Network</h3>\n        <p>El backend recibe el cambio en Background.</p>\n      </div>\n      <div class='flow-arrow'>➔</div>\n      <div class='flow-step'>\n        <div class='number'>4</div>\n        <h3>Resolución</h3>\n        <p>✅ Consolidación firme o ❌ Rollback automático.</p>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 35,
+    "title": "El Nuevo Ecosistema: Hook useOptimistic",
+    "layout": "FEATURE_GRID",
+    "content": {
+      "features": [
+        {
+          "name": "React 19 Nativo",
+          "description": "Una API integrada que elimina la necesidad de crear lógicas manuales complejas de rollback con múltiples `useState`.",
+          "icon": "⚛️"
+        },
+        {
+          "name": "Estado Actual",
+          "description": "Toma como referencia la 'fuente de la verdad' (datos del servidor o el Store de Zustand) inmutable.",
+          "icon": "📊"
+        },
+        {
+          "name": "Función Updater",
+          "description": "Lógica pura que calcula cómo se debe ver la interfaz temporalmente sumando la intención del usuario.",
+          "icon": "⚡"
+        },
+        {
+          "name": "Sincronización Silenciosa",
+          "description": "Desacopla la experiencia del usuario de la latencia de red real del servidor API.",
+          "icon": "🔄"
+        }
+      ],
+      "presenter_notes": "React 19 formalizó el patrón Optimistic en un Hook propio. Explicar que la IA (Claude) domina esto nativamente porque reduce el código repetitivo drásticamente."
+    },
+    "html": "<!-- Slide 35: FEATURE_GRID -->\n<section class='slide' id='slide-35'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>El Nuevo Ecosistema: Hook useOptimistic</h2>\n    <div class='feature-grid'>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>⚛️</div>\n        <h3>React 19 Nativo</h3>\n        <p>API integrada que reemplaza múltiples <code>useState</code> y reduce boilerplate.</p>\n      </div>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>📊</div>\n        <h3>Estado Base</h3>\n        <p>Utiliza la fuente de verdad (Zustand/Server) como punto de anclaje inicial.</p>\n      </div>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>⚡</div>\n        <h3>Función Updater</h3>\n        <p>Inyecta el estado visual temporal proyectando la acción del usuario.</p>\n      </div>\n      <div class='feature-card reveal'>\n        <div class='feature-icon'>🔄</div>\n        <h3>Sincronización Real</h3>\n        <p>Se encarga del rollback automático en caso de falla de la API.</p>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 36,
+    "title": "🛠️ Actividad 4: Inyección y Optimistic UI",
+    "layout": "STEP_BY_STEP_VERTICAL",
+    "content": {
+      "steps": [
+        {
+          "number": "1",
+          "title": "Proveer Mock Data",
+          "description": "Suministrar a Claude los datos semilla generados en la Lección 3 para dar vida al Tablero."
+        },
+        {
+          "number": "2",
+          "title": "Solicitar Integración Zustand",
+          "description": "Pedir que conecte el `KanbanBoard` al Store que elegimos en la Fase 3."
+        },
+        {
+          "number": "3",
+          "title": "Requerir Latencia Artificial",
+          "description": "Pedir a Claude simular un Servidor lento mediante un `setTimeout` de 1 segundo."
+        },
+        {
+          "number": "4",
+          "title": "Validación Humana (VERIFY)",
+          "description": "Probar la app en vivo en Vite, moviendo tarjetas y confirmando la inmediatez visual."
+        }
+      ],
+      "presenter_notes": "Actividad de cierre del código. Integraremos todo: Datos, Estado, UI generada por Stitch, y Rendimiento Optimista."
+    },
+    "html": "<!-- Slide 36: STEP_BY_STEP_VERTICAL -->\n<section class='slide' id='slide-36'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>🛠️ Actividad 4: Inyección y Optimistic UI</h2>\n    <div class='vertical-steps reveal'>\n      <div class='step-item'>\n        <div class='step-icon'>1</div>\n        <div class='step-content'>\n          <h3>Proveer Mock Data</h3>\n          <p>Indicar a Claude que analice los datos semilla (SQL/JSON) extraídos en la Lección 3.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>2</div>\n        <div class='step-content'>\n          <h3>Integrar Zustand</h3>\n          <p>Conectar los componentes estáticos (<code>KanbanBoard</code>) a los selectores granulares de estado.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>3</div>\n        <div class='step-content'>\n          <h3>Aplicar React 19</h3>\n          <p>Simular un backend lento con <code>setTimeout</code> y exigir a la IA que implemente <code>useOptimistic</code>.</p>\n        </div>\n      </div>\n      <div class='step-item'>\n        <div class='step-icon'>4</div>\n        <div class='step-content'>\n          <h3>Validación (VERIFY)</h3>\n          <p>Interactuar con el frontend en el navegador comprobando 0ms de retraso.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 37,
+    "title": "🛠️ Prompt: Dando Vida al Sistema",
+    "layout": "QUOTE_SLIDE",
+    "content": {
+      "quote": "Tenemos la UI lista. Ahora, usa nuestro Store de Zustand para conectar los datos semilla (Mock Data de la Lección 3) al `KanbanBoard`. Implementa la lógica para que al mover una `TaskCard`, el estado cambie implementando el patrón Optimistic UI (hook `useOptimistic` de React 19). Simula la petición a servidor con un setTimeout de 1s con posibilidad de fallo y rollback.",
+      "author": "Cierre de Ejecución Sistémica",
+      "presenter_notes": "Este es el último prompt de código. Finaliza la evolución de pasar de un simple requerimiento textual a una aplicación React interactiva lista para integraciones reales."
+    },
+    "html": "<!-- Slide 37: QUOTE_SLIDE -->\n<section class='slide' id='slide-37'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>🛠️ Prompt: Dando Vida al Sistema</h2>\n    <div class='quote-container reveal'>\n      <div class='quote-text'>\"Conecta el `KanbanBoard` a Zustand y la Mock Data. Implementa la lógica de movimiento de `TaskCard` utilizando Optimistic UI (`useOptimistic` de React 19). Simula un backend lento con `setTimeout` asegurando lógica de rollback en caso de fallo.\"</div>\n      <div class='quote-author'>Cierre de Ejecución Sistémica</div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 38,
+    "title": "Resumen: El Ingeniero Frontend 2026",
+    "layout": "BENTO_DASHBOARD",
+    "content": {
+      "bento_items": [
+        {
+          "type": "bento-main",
+          "title": "Orquestador, no mecanógrafo",
+          "content": "La creación de interfaces manuales decae. El valor reside en dominar el diseño atómico, la arquitectura de estado y la orquestación de agentes CLI."
+        },
+        {
+          "type": "bento-stat",
+          "title": "10x Productividad",
+          "content": "Al conectar Google Stitch con Claude Code."
+        },
+        {
+          "type": "bento-stat",
+          "title": "Cero Caos",
+          "content": "Uso de Spec-Driven Development para mitigar deuda técnica."
+        },
+        {
+          "type": "bento-main",
+          "title": "Rendimiento como Feature",
+          "content": "Aplicar hooks como `useOptimistic` y gestores eficientes (Zustand) garantiza el éxito en apps AI-Generated."
+        }
+      ],
+      "presenter_notes": "Conclusión fuerte: El valor de un desarrollador hoy ya no es memorizar sintaxis, sino definir problemas (Problem-Shaping), orquestar la memoria del modelo y aplicar criterios de rendimiento."
+    },
+    "html": "<!-- Slide 38: BENTO_DASHBOARD -->\n<section class='slide' id='slide-38'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h2 class='reveal'>Resumen: El Ingeniero Frontend 2026</h2>\n    <div class='bento-grid reveal'>\n      <div class='bento-item bento-main'>\n        <h3>Orquestador, no mecanógrafo</h3>\n        <p>El valor reside en dominar la arquitectura, el rendimiento y la orquestación de agentes de IA mediante contexto estricto.</p>\n      </div>\n      <div class='bento-item bento-stat'>\n        <h3>10x Velocidad</h3>\n        <p>Conectando el ZIP de Stitch con Claude Code CLI.</p>\n      </div>\n      <div class='bento-item bento-stat'>\n        <h3>Cero Caos</h3>\n        <p>Eliminación del Vibe Coding a favor de la ejecución Determinista (SDD).</p>\n      </div>\n      <div class='bento-item bento-main'>\n        <h3>Rendimiento UX</h3>\n        <p>Uso mandatorio de Zustand y `useOptimistic` para eliminar latencias de red.</p>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 39,
+    "title": "Espacio de Preguntas y Respuestas",
+    "layout": "TITLE_SLIDE",
+    "content": {
+      "subtitle": "Resolución de casos, debuggeo en vivo y consultas generales.",
+      "presenter_notes": "Permitir a los alumnos discutir dudas sobre la integración de Claude, la instalación de Zustand o fallos en sus prompts locales."
+    },
+    "html": "<!-- Slide 39: TITLE_SLIDE -->\n<section class='slide title-slide' id='slide-39' data-template='TITLE_SLIDE'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <div class='badge reveal'>Q&A</div>\n    <h1 class='reveal'>Preguntas y Respuestas</h1>\n  </div>\n</section>"
+  },
+  {
+    "slide_number": 40,
+    "title": "¡Gracias por su participación!",
+    "layout": "TITLE_SLIDE",
+    "content": {
+      "subtitle": "Nos vemos en el módulo final para Backend y Despliegue.",
+      "presenter_notes": "Cierre de sesión oficial. La próxima clase abordará la conexión con la base de datos real."
+    },
+    "html": "<!-- Slide 40: TITLE_SLIDE -->\n<section class='slide title-slide' id='slide-40' data-template='TITLE_SLIDE'>\n  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>\n  <div class='slide-content'>\n    <h1 class='reveal'>¡Gracias!</h1>\n    <p class='subtitle reveal'>Módulo 5: Backend Agéntico y Despliegue a Producción</p>\n  </div>\n</section>"
+  }
+]

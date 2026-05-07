@@ -1,0 +1,17 @@
+{
+  "name": "mini-jira",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel -r run dev",
+    "lint": "pnpm -r run lint",
+    "format": "pnpm -r run format",
+    "test": "pnpm -r run test"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.0",
+    "eslint": "^9.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementando el Frontend — BDG</title>
+
+    <!-- Google Fonts (OBLIGATORIO) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Effects (OBLIGATORIO) -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="lines-container">
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+    </div>
+
+    <div class="presentation-container">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 1: PORTADA -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide title-slide' id='slide-1'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <div class='badge reveal'>Módulo 4: Implementando el Frontend</div>
+    <h1 class='reveal'>De Specs a Pantallas</h1>
+    <p class='subtitle reveal'>Construyendo Mini Jira con Claude Code, React 19 y Atomic Design — Pantalla por Pantalla</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 2: EL ARSENAL QUE TENEMOS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-2'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>Lo que ya tenemos: el contrato completo</h2>
+    <div class='feature-grid reveal'>
+      <div class='feature-card'>
+        <div class='feature-icon'>📄</div>
+        <h3>specs.md</h3>
+        <p>PRD con reglas de negocio, roles, bloqueo pesimista y stack tecnológico.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>🎨</div>
+        <h3>Prototype/styles.css</h3>
+        <p>Sistema de diseño Apple completo: tokens de color, sombras, radios y tipografía.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>🏗️</div>
+        <h3>architecture.md</h3>
+        <p>Modelo C4 con contenedores, decisiones arquitectónicas y justificaciones.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>📋</div>
+        <h3>backlog.md</h3>
+        <p>16 historias de usuario en Gherkin con criterios de aceptación ejecutables.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 3: ROADMAP DE LA CLASE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-3'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>Plan de acción:</h2>
+    <div class='stair-list reveal'>
+      <div class='stair-step highlight-step'>
+        <div class='stair-num'>01</div>
+        <div>
+          <h3>CLAUDE.md — El Cerebro del Agente</h3>
+          <p>Entrevista socrática: Claude lee todos los artefactos y pregunta antes de configurarse.</p>
+        </div>
+      </div>
+      <div class='stair-step'>
+        <div class='stair-num'>02</div>
+        <div>
+          <h3>Scaffolding con Identidad Visual</h3>
+          <p>Vite + React 19 + TypeScript. El CSS del prototipo copiado directamente — sin Tailwind.</p>
+        </div>
+      </div>
+      <div class='stair-step'>
+        <div class='stair-num'>03</div>
+        <div>
+          <h3>Biblioteca de Átomos</h3>
+          <p>Badge, Avatar, StatusChip, PriorityChip, Icon — componentes puros sin lógica.</p>
+        </div>
+      </div>
+      <div class='stair-step'>
+        <div class='stair-num'>04</div>
+        <div>
+          <h3>Tablero Kanban (Pantalla 1)</h3>
+          <p>/plan por fases: TicketCard → KanbanColumn → KanbanBoard + Zustand.</p>
+        </div>
+      </div>
+      <div class='stair-step'>
+        <div class='stair-num'>05</div>
+        <div>
+          <h3>Home de Proyectos (Pantalla 2)</h3>
+          <p>Reutilización de átomos: ProjectCard + grilla + buscador. Velocidad atómica.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 4: FASE 1 TITLE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide title-slide' id='slide-4'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <div class='badge reveal'>Fase 1</div>
+    <h1 class='reveal'>El Cerebro Agéntico</h1>
+    <p class='subtitle reveal'>Entrevista Socrática + CLAUDE.md: de "IA que adivina" a "Agente que sabe"</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 5: CONCEPTO CLAVE — CLAUDE.md -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-5'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>CLAUDE.md: el contrato que el agente nunca viola</h2>
+    <div class='grid grid-2 gap-md reveal'>
+      <div class='box-red'>
+        <h3>❌ Sin CLAUDE.md</h3>
+        <ul class='bullet-list' style='margin-top:0.5rem'>
+          <li>Inventa colores: <code>text-blue-500</code> en lugar de <code>text-accent</code></li>
+          <li>Crea carpetas arbitrarias: <code>components/stuff/</code></li>
+          <li>Mezcla lógica con presentación</li>
+          <li>Cada sesión arranca desde cero, sin contexto</li>
+        </ul>
+      </div>
+      <div class='box-highlight'>
+        <h3>✅ Con CLAUDE.md</h3>
+        <ul class='bullet-list' style='margin-top:0.5rem'>
+          <li>Solo tokens del prototipo: <code>--accent: #0071e3</code></li>
+          <li>Estructura fija: <code>atoms/</code> → <code>molecules/</code> → <code>organisms/</code></li>
+          <li>Presentacional vs. contenedor: regla explícita</li>
+          <li>Regla anti-amnesia: re-inyectado en cada <code>/clear</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class='box-neutral reveal' style='margin-top:var(--gap-md)'>
+      <p><strong>La clave socrática:</strong> no escribimos CLAUDE.md a mano. Hacemos que Claude <strong>lea todos los artefactos y nos pregunte</strong> lo que necesita saber. Nosotros decidimos — la IA ejecuta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 6: ACTIVIDAD 1 — PASOS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-6'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>🛠️ Actividad 1: Forjando el Cerebro</h2>
+    <div class='vertical-steps reveal'>
+      <div class='step-item'>
+        <div class='step-icon'>1</div>
+        <div class='step-content'>
+          <h3>Abrir Claude Code en la raíz del repositorio</h3>
+          <p>Verificar que <code>Base-Specs/</code> y <code>Prototype/</code> estén visibles. Claude leerá ambos directorios.</p>
+        </div>
+      </div>
+      <div class='step-item'>
+        <div class='step-icon'>2</div>
+        <div class='step-content'>
+          <h3>Lanzar el Prompt Socrático</h3>
+          <p>Claude analiza <code>specs.md</code>, <code>architecture.md</code>, <code>backlog.md</code> y los tokens de <code>styles.css</code>. Usa <code>AskUserQuestion</code> antes de generar nada.</p>
+        </div>
+      </div>
+      <div class='step-item'>
+        <div class='step-icon'>3</div>
+        <div class='step-content'>
+          <h3>Responder las preguntas — decidir, no adivinar</h3>
+          <p>Elegir: React 19 vs 18, componentes de shadcn o propios, estructura de mock-data, convención de nombres.</p>
+        </div>
+      </div>
+      <div class='step-item'>
+        <div class='step-icon'>4</div>
+        <div class='step-content'>
+          <h3>Revisar y aprobar CLAUDE.md</h3>
+          <p>Leer el documento generado. Es el contrato que gobernará cada prompt del resto de la clase.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 7: PROMPT 1 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-7'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>🛠️ Prompt 1: La Entrevista Socrática</h2>
+    <div class='quote-container reveal'>
+      <div class='quote-text' style='font-size:1.15rem; line-height:1.6; text-align:left'>
+        Analiza <code>@Base-Specs/specs.md</code>, <code>@Base-Specs/architecture.md</code>, <code>@Specs-MiniJira/compact-backlog.md</code> y los tokens CSS de <code>@Prototype/styles.css</code>.<br><br>
+        Actúa como Tech Lead Senior. Antes de generar ningún archivo, usa <code>AskUserQuestion</code> en una sola ronda para preguntarme todo lo que necesitas saber sobre: estructura de carpetas del monorepo, convenciones de componentes, qué parte del CSS del prototipo debo preservar, y decisiones de stack no cubiertas en los docs.<br><br>
+        Con mis respuestas, genera <code>CLAUDE.md</code> con: reglas de tokens, estructura de carpetas, convenciones de componentes y comandos de desarrollo, usa referencias a otros archivos existentes de ser necesario. No escribas código hasta que yo apruebe el documento.
+      </div>
+      <div class='quote-author'>Ingresado en la CLI: <code>claude</code> en la raíz del repo</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 8: CHECKPOINT 1 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-8'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>✅ Checkpoint 1: ¿Tenemos el cerebro?</h2>
+    <div class='feature-grid reveal'>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Claude preguntó primero</h3>
+        <p><code>AskUserQuestion</code> disparó antes de generar una sola línea. El agente no asumió nada.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Tokens del prototipo en CLAUDE.md</h3>
+        <p>Las variables CSS (<code>--accent: #0071e3</code>, <code>--todo</code>, etc.) están referenciadas como fuente de verdad.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Estructura de carpetas definida</h3>
+        <p><code>atoms/</code>, <code>molecules/</code>, <code>organisms/</code>, <code>screens/</code>, <code>store/</code> están en el contrato.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Regla anti-amnesia activa</h3>
+        <p>CLAUDE.md indica que debe ser re-referenciado después de cada <code>/clear</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 9: FASE 2 TITLE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide title-slide' id='slide-9'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <div class='badge reveal'>Fase 2</div>
+    <h1 class='reveal'>Scaffolding con Identidad Visual</h1>
+    <p class='subtitle reveal'>Vite + React 19 + TypeScript. El CSS del prototipo como fuente de verdad — directo, sin intermediarios</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 10: ESTRUCTURA DE CARPETAS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-10'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>La estructura que el agente va a generar</h2>
+    <div class='grid grid-asym gap-md reveal'>
+      <div class='box-neutral'>
+        <h3 style='color:var(--rojo-carmesi);margin-bottom:0.5rem'>📁 src/ — estructura completa</h3>
+        <pre style='font-size:0.82rem;line-height:1.75;color:var(--gris-acorazado-light)'>src/
+├── components/
+│   ├── atoms/        ← Badge, Avatar, Icon, StatusChip...
+│   ├── molecules/    ← TicketCard, FilterPill, SearchBar...
+│   ├── organisms/    ← KanbanBoard, AppShell...
+│   └── shell/        ← TopBar, SideBar
+├── screens/          ← Board, Projects, Login...
+├── store/            ← kanbanStore.ts, projectStore.ts
+├── hooks/            ← useTickets.ts, useProjects.ts
+└── lib/
+    ├── types.ts      ← User, Ticket, Project, Tag...
+    └── mock-data.ts  ← datos del prototipo en TypeScript
+src/styles.css        ← copiado de Prototype/styles.css</pre>
+      </div>
+      <div>
+        <div class='box-highlight' style='margin-bottom:var(--gap-md)'>
+          <h3>Hoy: Datos Mock</h3>
+          <p style='margin-top:0.4rem'>Toda la lógica vive en <code>mock-data.ts</code> y Zustand. Sin llamadas a API, sin servidor, sin base de datos.</p>
+          <p style='margin-top:0.5rem'>Los datos del mock replican exactamente la estructura de <code>@Base-Specs/specs.md</code> — cuando conectemos el backend, solo cambia el origen, no los tipos ni los componentes.</p>
+        </div>
+        <div class='box-gray'>
+          <h3>mock-data.ts contiene</h3>
+          <ul class='bullet-list' style='margin-top:0.4rem'>
+            <li>7 usuarios con handles y roles</li>
+            <li>5 proyectos (4 activos, 1 archivado)</li>
+            <li>12 tickets en 3 estados</li>
+            <li>8 etiquetas con colores</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 11: PROMPT 2 — SCAFFOLDING -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-11'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>🛠️ Prompt 2: Scaffolding con Identidad Visual</h2>
+    <div class='quote-container reveal'>
+      <div class='quote-text' style='font-size:1.15rem; line-height:1.6; text-align:left'>
+        Con <code>@CLAUDE.md</code> aprobado, crea el proyecto React:<br><br>
+        Vite + React 19 + TypeScript. Sin Tailwind — el sistema de diseño ya existe en <code>@Prototype/styles.css</code>. Cópialo a <code>src/styles.css</code> e impórtalo en <code>main.tsx</code>. Las clases (<code>.btn</code>, <code>.chip</code>, <code>.card</code>, <code>.avatar</code>...) y las variables CSS (<code>--accent</code>, <code>--todo</code>, <code>--progress</code>...) del prototipo son la fuente de verdad — úsalas directamente en los componentes React sin inventar estilos nuevos.<br><br>
+        En <code>src/lib/mock-data.ts</code> exporta los datos del prototipo (<code>USERS</code>, <code>PROJECTS</code>, <code>TICKETS</code>, <code>TAGS</code>) tipados con las interfaces de <code>src/lib/types.ts</code>, derivadas de <code>@Base-Specs/specs.md</code>.<br><br>
+        Genera la estructura de carpetas de <code>CLAUDE.md</code>. Detente cuando <code>npm run dev</code> compile sin errores TypeScript.
+      </div>
+      <div class='quote-author'>Después: verificar que Vite arranca</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 12: CHECKPOINT 2 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-12'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>✅ Checkpoint 2: La base lista — pero nada creado aún</h2>
+    <div class='grid grid-2 gap-md reveal'>
+      <div>
+        <div class='feature-card' style='margin-bottom:var(--gap-md)'>
+          <div class='feature-icon'>✅</div>
+          <h3>Vite + CSS del prototipo</h3>
+          <p><code>localhost:5173</code> activo. <code>src/styles.css</code> copiado e importado. Las clases y variables del prototipo están disponibles globalmente.</p>
+        </div>
+        <div class='feature-card'>
+          <div class='feature-icon'>✅</div>
+          <h3>Estructura + mock-data tipado</h3>
+          <p>Carpetas vacías esperando componentes. <code>USERS</code>, <code>PROJECTS</code>, <code>TICKETS</code> exportados con interfaces TypeScript.</p>
+        </div>
+      </div>
+      <div class='box-highlight'>
+        <h3>El prototipo es una referencia</h3>
+        <p style='margin-top:0.5rem'>Lo que siguiente  es crear componentes <em>nuevos</em> que sean fieles al prototipo.</p>
+        <br>
+        <p>Claude lee el prototipo para entender <strong>apariencia y comportamiento</strong>, pero escribe código TypeScript limpio, con props bien tipadas y sin arrastrar los patrones de globals JS del prototipo.</p>
+        <br>
+        <p><strong>Un componente por prompt. Sin excepciones.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 13: FASE 3 TITLE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide title-slide' id='slide-13'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <div class='badge reveal'>Fase 3</div>
+    <h1 class='reveal'>La Biblioteca de Átomos</h1>
+    <p class='subtitle reveal'>Planificación primero, código después — componentes puros sin una sola línea de lógica</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 14: ATOMIC DESIGN — LA REGLA CLAVE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-14'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>La pirámide que controla la complejidad</h2>
+    <div class='grid grid-asym gap-md reveal'>
+      <div>
+        <div class='stair-list'>
+          <div class='stair-step highlight-step'>
+            <div class='stair-num'>⚛</div>
+            <div>
+              <h3>Átomos — Solo CSS</h3>
+              <p><code>Badge</code>, <code>Avatar</code>, <code>StatusChip</code>, <code>PriorityChip</code>, <code>Icon</code> — sin props de lógica, solo visuales.</p>
+            </div>
+          </div>
+          <div class='stair-step'>
+            <div class='stair-num'>🧬</div>
+            <div>
+              <h3>Moléculas — Composición</h3>
+              <p><code>TicketCard</code>, <code>FilterPill</code>, <code>SearchBar</code>, <code>Segmented</code> — combinan átomos.</p>
+            </div>
+          </div>
+          <div class='stair-step'>
+            <div class='stair-num'>🏛</div>
+            <div>
+              <h3>Organismos — Lógica + Store</h3>
+              <p><code>KanbanColumn</code>, <code>AppShell</code>, <code>TopBar</code>, <code>SideBar</code> — aquí entra Zustand.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class='box-red'>
+        <h3>La regla de oro</h3>
+        <p style='margin-top:0.5rem'>Un átomo que importa un hook de Zustand es un error de arquitectura. El átomo no sabe que existe una base de datos.</p>
+        <br>
+        <p><strong>Ventaja práctica:</strong> cada átomo puede ser construido en una sesión de Claude sin contexto del resto del proyecto. Sin dependencias = sin amnesia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 15: ACTIVIDAD 3 — PLAN + BUILD ÁTOMOS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-15'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>🛠️ Actividad 3: Plan → Átomos → Moléculas</h2>
+    <div class='vertical-steps reveal'>
+      <div class='step-item'>
+        <div class='step-icon'>1</div>
+        <div class='step-content'>
+          <h3>Prompt de Plan: jerarquía de componentes</h3>
+          <p>Claude lee <code>@Prototype/components/ui.jsx</code> y <code>@CLAUDE.md</code>. Usa <code>/plan</code> para generar el árbol de componentes con sus props y los tokens que usa cada uno. Sin código.</p>
+        </div>
+      </div>
+      <div class='step-item'>
+        <div class='step-icon'>2</div>
+        <div class='step-content'>
+          <h3>Aprobar el plan → crear un átomo a la vez</h3>
+          <p>"Crea solo <code>StatusChip.tsx</code>." Validar en el navegador. Si está bien, siguiente: "Crea <code>PriorityChip.tsx</code>." Un componente por prompt — no batch.</p>
+        </div>
+      </div>
+      <div class='step-item'>
+        <div class='step-icon'>3</div>
+        <div class='step-content'>
+          <h3><code>/clear</code> → moléculas</h3>
+          <p>Resetear contexto. Re-inyectar <code>@CLAUDE.md</code>. Prompt: "Los átomos existen. Implementa FASE 2 — moléculas usando solo los átomos de <code>src/components/atoms/</code>."</p>
+        </div>
+      </div>
+      <div class='step-item'>
+        <div class='step-icon'>4</div>
+        <div class='step-content'>
+          <h3>Validar en Storybook o página de pruebas</h3>
+          <p>Crear <code>src/screens/DesignSystem.tsx</code> temporal que muestre todos los átomos y moléculas. Comparar visualmente con el prototipo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 16: PROMPT 3 — COMPONENTES -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-16'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>🛠️ Prompt 3: Plan de Componentes Atómicos</h2>
+    <div class='quote-container reveal'>
+      <div class='quote-text' style='font-size:1.05rem; line-height:1.6; text-align:left'>
+        Usa <code>@Prototype/components/ui.jsx</code> SOLO como referencia visual — no copies el código. Vas a crear componentes TypeScript nuevos que se vean igual.<br><br>
+        Usa <code>/plan</code> para diseñar la jerarquía en 3 fases:<br>
+        <strong>Fase 1 — Átomos:</strong> <code>Icon</code>, <code>Avatar</code>, <code>AvatarStack</code>, <code>Badge</code>, <code>StatusChip</code>, <code>PriorityChip</code>, <code>Btn</code>.<br>
+        <strong>Fase 2 — Moléculas:</strong> <code>TicketCard</code>, <code>FilterPill</code>, <code>SearchBar</code>, <code>Segmented</code>, <code>ProjectCard</code>.<br>
+        <strong>Fase 3 — Organismos:</strong> <code>TopBar</code>, <code>SideBar</code>, <code>AppLayout</code>.<br><br>
+        Para cada componente en el plan: interfaz TypeScript de sus props, clases CSS del prototipo que aplica, y si recibe children o es autocontenido. Al aprobar: creamos <strong>un componente por prompt</strong>, empezando por los átomos.
+      </div>
+      <div class='quote-author'>Primer build: "Crea según el plan aprobado"</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 17: CHECKPOINT 3 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-17'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>✅ Checkpoint 3: ¿Tenemos los ladrillos?</h2>
+    <div class='feature-grid reveal'>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Átomos sin lógica</h3>
+        <p><code>StatusChip</code>, <code>PriorityChip</code>, <code>Avatar</code> renderizan con props. Cero imports de Zustand.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Tokens del prototipo activos</h3>
+        <p>El <code>StatusChip</code> de "En progreso" usa <code>className="chip progress"</code> — la clase exacta del prototipo, sin reinventar nada.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Moléculas compuestas de átomos</h3>
+        <p><code>TicketCard</code> importa solo de <code>../atoms/</code>. No inventa estilos propios.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>AppLayout completo</h3>
+        <p><code>TopBar</code> + <code>SideBar</code> renderizando con datos mock. Estructura visual fiel al prototipo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 18: FASE 4 TITLE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide title-slide' id='slide-18'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <div class='badge reveal'>Fase 4</div>
+    <h1 class='reveal'>Tablero Kanban</h1>
+    <p class='subtitle reveal'>3 fases atómicas: Card → Column → Board + Zustand + Filtros en URL</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 19: EL PATRÓN DOCUMENT & CLEAR -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-19'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>El ciclo que vence la Amnesia Agéntica</h2>
+    <div class='flow-container reveal' style='margin-top:var(--gap-md)'>
+      <div class='flow-step'>
+        <div class='flow-step-number'>1</div>
+        <h3>/clear</h3>
+        <p>Contexto limpio. Re-inyectar solo <code>@CLAUDE.md</code> + la tarea concreta.</p>
+      </div>
+      <div class='flow-arrow'>→</div>
+      <div class='flow-step'>
+        <div class='flow-step-number'>2</div>
+        <h3>/plan</h3>
+        <p>La IA divide la pantalla en fases. Aprobar antes de codificar.</p>
+      </div>
+      <div class='flow-arrow'>→</div>
+      <div class='flow-step'>
+        <div class='flow-step-number'>3</div>
+        <h3>Ejecutar fase</h3>
+        <p>Un componente por instrucción. Claude sabe qué átomos puede importar.</p>
+      </div>
+      <div class='flow-arrow'>→</div>
+      <div class='flow-step'>
+        <div class='flow-step-number'>4</div>
+        <h3>Validar</h3>
+        <p>Ver en el browser. Si está bien: commit + /clear para la siguiente fase.</p>
+      </div>
+    </div>
+    <div class='box-neutral reveal' style='margin-top:var(--gap-md)'>
+      <p><strong>Regla de oro:</strong> si el contexto tiene más de 50 mensajes, haz <code>/clear</code>. El código ya está guardado. La IA no necesita recordar la historia — solo las reglas de <code>CLAUDE.md</code>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 20: ACTIVIDAD 4 — BOARD -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-20'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>🛠️ Actividad 4: Board en 3 fases + Zustand</h2>
+    <div class='vertical-steps reveal'>
+      <div class='step-item'>
+        <div class='step-icon'>1</div>
+        <div class='step-content'>
+          <h3>/clear → /plan del Tablero Kanban</h3>
+          <p>Claude lee <code>@Prototype/screens/Board.jsx</code> y planifica: <strong>Fase A</strong> KanbanColumn, <strong>Fase B</strong> KanbanBoard + store, <strong>Fase C</strong> filtros en URL params.</p>
+        </div>
+      </div>
+      <div class='step-item'>
+        <div class='step-icon'>2</div>
+        <div class='step-content'>
+          <h3>Fase A: KanbanColumn con TicketCard</h3>
+          <p>Organismo puro: recibe lista de tickets, mapea a <code>TicketCard</code>. Sin estado propio. Validar visualmente contra el prototipo.</p>
+        </div>
+      </div>
+      <div class='step-item'>
+        <div class='step-icon'>3</div>
+        <div class='step-content'>
+          <h3>Fase B: KanbanBoard + kanbanStore (Zustand)</h3>
+          <p><code>/clear</code> antes. Store que importa desde <code>@src/lib/mock-data.ts</code>. KanbanBoard como coordinador de las 3 columnas. Selectores granulares por columna.</p>
+        </div>
+      </div>
+      <div class='step-item'>
+        <div class='step-icon'>4</div>
+        <div class='step-content'>
+          <h3>Fase C: Filtros en URL params</h3>
+          <p><code>/clear</code> antes. <code>useSearchParams</code> de React Router. Filtros combinables: estado, prioridad, etiqueta, asignado. Estado vacío con mensaje fiel al prototipo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 21: PROMPT 4 — BOARD -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-21'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>🛠️ Prompts del Tablero Kanban</h2>
+    <div class='grid grid-2 gap-md reveal'>
+      <div class='box-gray'>
+        <h3 style='margin-bottom:0.6rem'>Prompt 4A — /plan del Board</h3>
+        <p style='font-size:0.9rem;line-height:1.55'>
+          <code>@CLAUDE.md</code> + <code>@Prototype/screens/Board.jsx</code>.<br>Usa <code>/plan</code> para dividir el Tablero en 3 fases. Fase A: <code>KanbanColumn</code> + <code>TicketCard</code>. Fase B: <code>KanbanBoard</code> + Zustand store con mock data. Fase C: filtros en <code>useSearchParams</code>. Define árbol de dependencias y tokens de cada componente. Sin código hasta que apruebe.
+        </p>
+      </div>
+      <div class='box-highlight'>
+        <h3 style='margin-bottom:0.6rem'>Prompt 4B — Zustand Store</h3>
+        <p style='font-size:0.9rem;line-height:1.55'>
+          <code>@CLAUDE.md</code>. Los componentes UI están listos.<br>Crea <code>src/store/kanbanStore.ts</code> con Zustand: estado de tickets agrupados por columna, selectores granulares, acción <code>moveTicket(id, newStatus)</code>. Pobla con 12 tickets de mock data. Solo el store — no conectes componentes aún.
+        </p>
+      </div>
+    </div>
+    <div class='box-neutral reveal' style='margin-top:var(--gap-md)'>
+      <p style='font-size:0.9rem'><strong>Después de cada fase:</strong> comparar en el navegador con <code>@Prototype/screens/Board.jsx</code>. Si hay diferencia visual, corregir antes de continuar. La fidelidad al prototipo es no negociable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 22: CHECKPOINT 4 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-22'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>✅ Checkpoint 4: ¿Tenemos el tablero?</h2>
+    <div class='feature-grid reveal'>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>3 columnas con tickets</h3>
+        <p>"Por hacer", "En progreso", "Listo" con <code>TicketCard</code> reales del mock store. Sin hardcoding.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Zustand conectado</h3>
+        <p><code>KanbanBoard</code> usa selectores granulares. Un cambio en la columna 1 no re-renderiza la 2.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Filtros en URL</h3>
+        <p>Cambiar <code>?priority=high</code> en la URL filtra las tarjetas sin recargar la página.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Fidelidad visual al prototipo</h3>
+        <p>Colores, sombras y radios son idénticos. Sin colores inventados por el agente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 23: FASE 5 TITLE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide title-slide' id='slide-23'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <div class='badge reveal'>Fase 5</div>
+    <h1 class='reveal'>Home de Proyectos</h1>
+    <p class='subtitle reveal'>Reutilización atómica: la segunda pantalla construida en una fracción del tiempo</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 24: ACTIVIDAD 5 — PROJECTS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-24'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>🛠️ Actividad 5: Home de Proyectos</h2>
+    <div class='grid grid-asym-r gap-md reveal'>
+      <div class='box-neutral'>
+        <h3 style='color:var(--rojo-carmesi);margin-bottom:0.6rem'>Prompt 5 — ProjectsScreen</h3>
+        <p style='font-size:0.9rem;line-height:1.6'>
+          <code>/clear</code> → re-inyectar <code>@CLAUDE.md</code><br><br>
+          El tablero Kanban está completo. Construye <code>ProjectsScreen</code> siguiendo <code>@Prototype/screens/Projects.jsx</code>.<br><br>
+          Reutiliza: <code>AppLayout</code>, <code>SearchBar</code>, <code>Segmented</code>, <code>Badge</code>, <code>Avatar</code>.<br>
+          Crea solo lo nuevo que sea necesario: <code>ProjectCard</code> y <code>NewProjectCard</code>.<br><br>
+          Si necesitas un componente nuevo, usa <code>/plan</code> para el árbol antes de codificarlo. Si no hay nada nuevo, ejecuta directamente.
+        </p>
+      </div>
+      <div>
+        <div class='box-red' style='margin-bottom:var(--gap-md)'>
+          <h3>Lo que reutilizamos</h3>
+          <ul class='bullet-list' style='margin-top:0.4rem'>
+            <li><code>AppLayout</code> — shell completo</li>
+            <li><code>SearchBar</code> — input de búsqueda</li>
+            <li><code>Segmented</code> — tabs Activos/Archivados</li>
+            <li><code>Avatar</code> + <code>AvatarStack</code></li>
+            <li><code>Badge</code> — conteo de tickets</li>
+          </ul>
+        </div>
+        <div class='box-highlight'>
+          <h3>Lo que es nuevo</h3>
+          <ul class='bullet-list' style='margin-top:0.4rem'>
+            <li><code>ProjectCard</code> — molécula</li>
+            <li><code>NewProjectCard</code> — placeholder</li>
+            <li><code>useProjects()</code> — hook del store</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 25: CHECKPOINT 5 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-25'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>✅ Checkpoint 5: ¿Tenemos el Home?</h2>
+    <div class='feature-grid reveal'>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Grilla de proyectos</h3>
+        <p>4 proyectos activos del mock store renderizados como <code>ProjectCard</code>. Toggle Activos/Archivados funcional.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Búsqueda en tiempo real</h3>
+        <p>Filtrado local por nombre del proyecto sin llamada al servidor. Estado vacío fiel al prototipo.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Cero CSS nuevo inventado</h3>
+        <p><code>ProjectCard</code> usa solo clases del prototipo (<code>.card</code>, <code>.chip</code>...). Ningún color hex hardcodeado en el componente.</p>
+      </div>
+      <div class='feature-card'>
+        <div class='feature-icon'>✅</div>
+        <h3>Velocidad atómica demostrada</h3>
+        <p>La segunda pantalla tomó una fracción del tiempo de la primera. Los átomos pagan su inversión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 26: RESUMEN — BENTO -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-26'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>Lo que dominamos hoy</h2>
+    <div class='bento-grid reveal'>
+      <div class='bento-item bento-main' style='border:1px solid var(--rojo-carmesi)'>
+        <h3>El Agente Determinista</h3>
+        <p>CLAUDE.md + Entrevista Socrática transforma a Claude de "generador de código" a "ejecutor de contratos". La IA no adivina — consulta primero.</p>
+        <br>
+        <p><code>specs.md</code> + <code>backlog.md</code> + <code>styles.css</code> → <code>CLAUDE.md</code> → Código predecible</p>
+      </div>
+      <div class='bento-item bento-stat'>
+        <h3>CSS del prototipo como ley</h3>
+        <p><code>src/styles.css</code> copiado del prototipo. Clases y variables disponibles en todo React. Cero colores inventados.</p>
+      </div>
+      <div class='bento-item bento-stat'>
+        <h3>Document & Clear</h3>
+        <p><code>/plan</code> → construir → commit → <code>/clear</code>. La amnesia agéntica derrotada.</p>
+      </div>
+      <div class='bento-item bento-main'>
+        <h3>Atomic Design paga</h3>
+        <p>La segunda pantalla se construyó en el 30% del tiempo de la primera porque los átomos ya existían. La inversión se amortiza exponencialmente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 27: PRÓXIMOS PASOS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide' id='slide-27'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <h2 class='reveal'>Próximas pantallas — misma metodología</h2>
+    <div class='grid grid-2 gap-md reveal'>
+      <div>
+        <ul class='bullet-list'>
+          <li><strong>Login:</strong> pantalla más simple — no tiene shell, solo un formulario.</li>
+          <li><strong>Ticket Detail (modal):</strong> ruta modal de React Router. Tres variantes del lock ya en el prototipo.</li>
+          <li><strong>Create Ticket (modal):</strong> comparte patrones con el detalle.</li>
+          <li><strong>Dashboard Métricas:</strong> reemplazar SVG del prototipo con <code>recharts</code>.</li>
+          <li><strong>Archivados:</strong> patrón de tabla ya en los átomos existentes.</li>
+        </ul>
+      </div>
+      <div>
+        <div class='box-highlight'>
+          <h3>La sesión siguiente</h3>
+          <p style='margin-top:0.5rem'>Pantallas restantes con la misma metodología:</p>
+          <ul class='bullet-list' style='margin-top:0.5rem'>
+            <li><strong>Ticket Detail:</strong> modal route con 3 variantes de lock</li>
+            <li><strong>Create Ticket:</strong> formulario controlado con validación</li>
+            <li><strong>Dashboard:</strong> SVG charts o Recharts</li>
+            <li><strong>Optimistic UI:</strong> <code>useOptimistic</code> de React 19 en el board</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Slide 28: Q&A -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class='slide title-slide' id='slide-28'>
+  <img src='assets/logo BDG SA.png' alt='BDG Logo' class='logo'>
+  <div class='slide-content'>
+    <div class='badge reveal'>Q&amp;A</div>
+    <h1 class='reveal'>¿Preguntas?</h1>
+  
+  </div>
+</section>
+
+    </div><!-- /presentation-container -->
+
+    <!-- UI Elements (OBLIGATORIO) -->
+    <div class="progress-bar"></div>
+    <nav class="nav-dots" aria-label="Navegación"></nav>
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">28</span>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- Initialize animations (OBLIGATORIO) -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const firstSlide = document.querySelector('.slide');
+            if (firstSlide) firstSlide.classList.add('visible');
+
+            const slides = document.querySelectorAll('.slide');
+            const animationObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px' });
+
+            slides.forEach(slide => animationObserver.observe(slide));
+
+            let scrollTimeout;
+            window.addEventListener('scroll', () => {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    let maxVisibility = 0;
+                    let mostVisibleSlide = null;
+
+                    slides.forEach(slide => {
+                        const rect = slide.getBoundingClientRect();
+                        const visibility = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+
+                        if (visibility > maxVisibility) {
+                            maxVisibility = visibility;
+                            mostVisibleSlide = slide;
+                        }
+                    });
+
+                    if (mostVisibleSlide) {
+                        mostVisibleSlide.classList.add('visible');
+                    }
+                }, 100);
+            }, { passive: true });
+        });
+    </script>
+</body>
+</html>

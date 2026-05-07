@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(pnpm --version)",
+      "Bash(corepack --version)",
+      "Bash(npm list *)",
+      "Bash(npm show *)",
+      "Bash(pnpm add *)",
+      "Bash(pnpm exec *)",
+      "Bash(pnpm dev *)",
+      "Bash(pnpm approve-builds *)",
+      "Bash(pnpm install *)",
+      "Bash(Get-ChildItem -Path \"e:\\\\Curso-Desarrollo-Con-IA-sesion-4\\\\Prototype\\\\\" -Recurse -File | Select-Object FullName)",
+      "Bash(Get-ChildItem -Recurse -Force)",
+      "Bash(Select-Object FullName)",
+      "PowerShell(head -100)",
+      "Bash(npx tsc *)"
+    ]
+  }
+}
